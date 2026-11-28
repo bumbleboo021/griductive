@@ -24,7 +24,7 @@ Như vậy, một manh mối công khai có thể nhắc tới ô chưa mở, nh
 Khi người chơi chọn trạng thái cho một ô, engine yêu cầu bộ phân tích kiểm tra thông tin công khai hiện tại. Nếu kết luận chưa bắt buộc hoặc bị chứng minh ngược lại, bàn cờ giữ nguyên. Với kết luận hợp lệ, engine đối chiếu đáp án để phát hiện lỗi dữ liệu hoặc bộ phân tích, rồi mới mở thẻ và công khai manh mối mới. Chẳng hạn, nếu manh mối đã mở cho biết mọi người ở hàng 1 đều vô tội, người chơi có thể chứng minh \texttt{B1} vô tội; sau khi mở \texttt{B1}, manh mối của thẻ này mới được dùng cho lượt tiếp theo. \texttt{Hint} chỉ gợi ý ô có thể chứng minh, không mở thẻ.
 
 \section{Giao diện và các tính năng chính}
-Giao diện gồm bàn cờ ở bên trái và bảng manh mối ở bên phải. Mỗi thẻ hiển thị tọa độ, tên, xuất xứ và ảnh nhân vật. Thẻ đã mở hiển thị thêm trạng thái cùng manh mối; người chơi có thể chọn manh mối để làm nổi bật các ô liên quan.
+Trò chơi khởi chạy tại màn hình chính (\texttt{Home}) với biểu trưng \texttt{GRIDUCTIVE}, xem trước chân dung nhân vật, tiến độ số màn đã giải và các nút điều hướng \texttt{PLAY}/\texttt{CONTINUE GAME}, \texttt{SELECT STAGE}, \texttt{HOW TO PLAY}, \texttt{Music} và \texttt{QUIT} (có thể mở thẳng màn chơi qua tham số dòng lệnh \texttt{--puzzle} hoặc \texttt{--screen game}). Giao diện màn chơi gồm bàn cờ ở bên trái và bảng manh mối ở bên phải. Mỗi thẻ hiển thị tọa độ, tên, xuất xứ và ảnh nhân vật. Thẻ đã mở hiển thị thêm trạng thái cùng manh mối; người chơi có thể chọn manh mối để làm nổi bật các ô liên quan.
 
 \begin{figure}[!htbp]
     \centering
@@ -35,11 +35,12 @@ Giao diện gồm bàn cờ ở bên trái và bảng manh mối ở bên phải
 
 Các tính năng chính gồm:
 \begin{itemize}
+    \item \textbf{Điều hướng màn hình và chọn màn:} màn hình \texttt{SELECT STAGE} phân loại $13$ màn theo các thẻ kích thước $3\times3$, $4\times4$ và $5\times5$, hiển thị trạng thái hoàn thành cùng thời gian tốt nhất của từng màn; ngoài ra vẫn hỗ trợ chọn nhanh qua nút \texttt{Stage} trong lúc chơi. \texttt{Restart} khôi phục các thẻ mở ban đầu và xóa lịch sử phân tích.
+    \item \textbf{Thanh thông số (HUD), tạm dừng và hoàn thành màn:} thanh HUD hiển thị bộ đếm thời gian giải màn, số lượt đi (\texttt{MOVES}) và số lần gợi ý (\texttt{HINTS}). Nút \texttt{Menu} mở màn hình tạm dừng (\texttt{Pause}) và dừng đồng hồ. Khi mở hết toàn bộ thẻ, màn hình \texttt{Stage Cleared} hiển thị hiệu ứng chúc mừng, tổng kết thời gian/lượt đi/gợi ý và cho phép chuyển màn tiếp theo hoặc quay lại xem bàn cờ đã giải.
     \item \textbf{Chọn trạng thái nhân vật:} nhấp vào thẻ để chọn \texttt{Innocent} hoặc \texttt{Criminal}. Có thể dùng WASD/phím mũi tên để di chuyển và Enter để mở, xác nhận lựa chọn.
     \item \textbf{Mở thẻ và phản hồi:} kết luận hợp lệ sẽ mở thẻ, thu nhỏ ảnh và hiện manh mối. Chương trình phân biệt lựa chọn chưa đủ căn cứ (\texttt{NOT\_PROVABLE}) và lựa chọn bị manh mối bác bỏ (\texttt{CONTRADICTED}); cả hai đều giữ nguyên bàn cờ.
-    \item \textbf{Chọn màn và chơi lại:} \texttt{Stage} hiển thị số thứ tự, kích thước và tên màn, chẳng hạn \texttt{Stage 1 - 3x3 - Quiet Rows}. \texttt{Restart} khôi phục các thẻ mở ban đầu và xóa lịch sử phân tích.
     \item \textbf{Gợi ý và giải tự động:} \texttt{Hint} chọn một nhân vật có thể chứng minh tiếp theo; \texttt{Auto Solve} mở lần lượt các thẻ theo kết quả suy diễn. Người chơi có thể dừng bằng \texttt{Stop}.
-    \item \textbf{Quan sát tác tử:} \texttt{Agent} mở bảng bên cạnh trò chơi; cửa sổ mở rộng và co giãn theo màn hình. \texttt{Analyze} phân tích mà không mở thẻ, còn \texttt{Next move} thực hiện một lượt suy diễn và mở thẻ nếu có kết luận bắt buộc.
+    \item \textbf{Quan sát tác tử và thích ứng cửa sổ:} \texttt{Agent} mở bảng bên cạnh trò chơi; giao diện hỗ trợ phóng to cửa sổ hệ điều hành và tự động cân chỉnh bố cục giữa bàn cờ với bảng Agent. \texttt{Analyze} phân tích mà không mở thẻ, còn \texttt{Next move} thực hiện một lượt suy diễn và mở thẻ nếu có kết luận bắt buộc.
     \item \textbf{Hỗ trợ trải nghiệm:} bảng manh mối có thanh cuộn, các nút và thẻ có hiệu ứng tương tác, nút dấu hỏi mở hướng dẫn. Menu \texttt{Music} chứa danh sách bản nhạc và nút bật/tắt âm nhạc.
 \end{itemize}
 
