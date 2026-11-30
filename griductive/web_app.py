@@ -14,7 +14,8 @@ async def main():
     pygame.init()
     try:
         view = GameWindow(root/'data/puzzles/3x3/level_01.json', BrowserAnalyzer,
-                          root/'data/puzzles', 'Browser semantic analyzer | development mode')
+                          root/'data/puzzles', 'Browser semantic analyzer | development mode',
+                          start_screen='home')
         if (root/'assets/sounds/tracks.json').exists():
             view.music = WebMusic()
             platform.window.eval(f'window.griductiveMusic.volume = {config.MUSIC_VOLUME}')
